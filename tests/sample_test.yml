@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: t_new_customers
+    description: Customer model which gives you the custoemr inforamtion
+    columns:
+      - name: CUSTOMER_ID
+        description: Customer id is the primary key    
+        tests:
+          - unique
+          - not_null
+
+  - name: t_new_orders
+    description: Orders model which gives you the Orders inforamtion  
+    columns:
+      - name: order_id
+        description: Order id is the primary key        
+        tests:
+          - unique
+          - not_null
+
+      - name: status
+        description: "{{ doc ('doc_order_status')}}"        
+        tests:
+          - accepted_values:
+              values: ['placed', 'shipped', 'returned', 'return_pending', 'completed']
+
+      - name: customer_id
+        tests:
+          - relationships:
+              to: ref('t_new_customers')
+              field: CUSTOMER_ID
